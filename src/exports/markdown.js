@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { showToast } from '../ui/toast.js';
-import { downloadFile, sessionFilename } from './download.js';
+import { downloadFile, sessionFilename, CREDIT_TEXT, CREDIT_URL } from './download.js';
 
 // Esporta come Markdown con immagini incorporate in Base64
 export function exportMarkdownFile() {
@@ -28,6 +28,8 @@ export function exportMarkdownFile() {
     }
     md += `---\n\n`;
   });
+
+  md += `<sub>${CREDIT_TEXT} · [${CREDIT_URL}](${CREDIT_URL})</sub>\n`;
 
   downloadFile(md, 'text/markdown;charset=utf-8', sessionFilename(session, '_guida.md'));
   showToast("Guida esportata come file Markdown!");

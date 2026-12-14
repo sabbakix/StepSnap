@@ -14,3 +14,7 @@ export function downloadFile(content, mime, filename) {
 export function sessionFilename(session, suffix) {
   return session.title.toLowerCase().replace(/[^a-z0-9]/g, '_') + suffix;
 }
+
+// Nota di attribuzione aggiunta in fondo alle guide esportate
+export const CREDIT_TEXT = 'Generato con StepSnap';
+export const CREDIT_URL = 'https://sabbakix.github.io/StepSnap';

@@ -1,5 +1,6 @@
 import { state } from '../state.js';
 import { escapeHtml, parseMarkdown } from '../utils.js';
+import { CREDIT_TEXT, CREDIT_URL } from './download.js';
 
 // Stampa come PDF (in Electron apre il dialog di stampa nativo con "Salva come PDF")
 export function printPdf() {
@@ -41,6 +42,11 @@ export function printPdf() {
     `;
     printLayout.appendChild(stepEl);
   });
+
+  const credit = document.createElement('p');
+  credit.className = 'print-credit';
+  credit.textContent = `${CREDIT_TEXT} · ${CREDIT_URL}`;
+  printLayout.appendChild(credit);
 
   // Avvia dialogo stampa nativo
   window.print();

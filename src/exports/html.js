@@ -2,7 +2,7 @@ import { state } from '../state.js';
 import { escapeHtml, parseMarkdown } from '../utils.js';
 import { showToast } from '../ui/toast.js';
 import { showAlert } from '../ui/modals.js';
-import { downloadFile, sessionFilename } from './download.js';
+import { downloadFile, sessionFilename, CREDIT_TEXT, CREDIT_URL } from './download.js';
 
 // Esporta un singolo HTML autonomo con immagini base64
 export async function exportHtmlFile() {
@@ -174,6 +174,18 @@ export async function exportHtmlFile() {
       font-size: 13px;
     }
 
+    .credit {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 32px;
+    }
+
+    .credit a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
     @media print {
       body {
         background-color: #ffffff;
@@ -198,6 +210,8 @@ export async function exportHtmlFile() {
     </header>
 
     ${stepsHtml}
+
+    <p class="credit">${CREDIT_TEXT} · <a href="${CREDIT_URL}">${CREDIT_URL}</a></p>
   </div>
 </body>
 </html>`;

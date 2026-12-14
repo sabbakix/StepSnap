@@ -109,4 +109,11 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     object-fit: contain;
   }
+
+  .print-credit {
+    text-align: center;
+    font-size: 11px;
+    color: #666666;
+    margin-top: 10px;
+  }
 }
