@@ -18,10 +18,10 @@ jobs:
             script: dist:mac
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run ${{ matrix.script }}
@@ -29,7 +29,7 @@ jobs:
           # Build senza firma codice: gli installer funzionano ma mostrano
           # gli avvisi SmartScreen/Gatekeeper finché non si aggiunge un certificato
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: stepsnap-${{ matrix.os }}
           path: |
